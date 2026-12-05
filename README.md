@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# shreyasd — interactive 3D portfolio
 
-## Getting Started
+Live: **[shreyasd.vercel.app](https://shreyasd.vercel.app)**
 
-First, run the development server:
+A portfolio you pick up and play with. Each role is a physics-simulated ID card swinging on a lanyard, next to an interactive globe, project viewers and embedded code editors.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Stack
+
+| Area | Tech |
+|---|---|
+| Framework | Next.js 14 (App Router), TypeScript, Tailwind CSS |
+| 3D | three.js, React Three Fiber, drei, postprocessing |
+| Physics | Rapier (`@react-three/rapier`) for the lanyard and ID cards |
+| Motion | Framer Motion, tsParticles |
+| Globe | cobe, three-globe |
+| Code views | CodeMirror, Monaco, react-syntax-highlighter |
+| Theming | next-themes (dark mode) |
+
+## Structure
+
+```
+app/                 routes and layout
+components/
+  Idcards/           physics lanyard and ID-card scene
+  ProjectViewer/     project showcase
+  Project/           experience and project sections
+  magicui/ ui/       shared UI primitives
+  beam/ stackCards/ InfiniteScroll/   animated sections
+lib/data/            content data
+public/              models (.glb), images, assets
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Run locally
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm install
+npm run dev     # http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+Environment variables go in `.env.local`, which is git-ignored.
 
-## Learn More
+## Roadmap
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+- [ ] _what you plan to finish next: 3D components, UI elements, animations_
+- [ ] _performance: lazy-load heavy 3D scenes, compress `.glb` models_
+- [ ] _mobile layout and touch interactions for the 3D scenes_
